@@ -1,18 +1,20 @@
 // Start-up: wire the canvas, the input and the synth, then run the loop — or, when the page is
 // asked for a screenshot scene, stage that scene deterministically and draw one frame.
 
+// The imports run the game outwards from its rules: tuning, the run, one step of the world, the
+// frame that draws it, then the hands that play it and the machinery around them.
 import { VIEW } from './config.js';
+import { createGame, startRun } from './state.js';
+import { stepGame } from './simulate.js';
+import { renderFrame } from './render.js';
 import { createPilot } from './autopilot.js';
-import { createAudio, toggleMute, unlockAudio } from './audio.js';
 import { createInput, endFrame, readIntent } from './input.js';
 import { runLoop } from './loop.js';
-import { renderFrame } from './render.js';
-import { createGame, startRun } from './state.js';
+import { createAudio, toggleMute, unlockAudio } from './audio.js';
 import { playEvent, pulseMusic } from './sfx.js';
 import { parseShot, stageShot } from './shots.js';
 import { readHighScore, writeHighScore } from './storage.js';
 import { seedFromQuery } from './rng.js';
-import { stepGame } from './simulate.js';
 
 const canvas = document.getElementById('stage');
 canvas.width = VIEW.w;
