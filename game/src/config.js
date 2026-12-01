@@ -47,4 +47,4 @@ export const SCORING = {
   lifeBonus: 150,
 };
 
-export const RUN = { lives: 3, maxLivesShown: 5 };
+export const RUN = { lives: 3, maxLivesShown: 5, extraLifeAt: 25000 };

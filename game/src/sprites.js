@@ -3,7 +3,7 @@
 
 import { TETHER } from './config.js';
 import { length } from './geometry.js';
-import { INK, bloom, fade, neonShape, neonStroke } from './palette.js';
+import { INK, bloom, fade, kindColour, neonShape, neonStroke } from './palette.js';
 import { drawText } from './text.js';
 
 /** The player's skiff: a cyan delta with a hot core, a thruster flare and a shield when safe. */
@@ -170,11 +170,11 @@ export function drawTether(ctx, game) {
 export function drawEnemy(ctx, game, foe) {
   if (foe.warp > 0) {
     const k = 1 - foe.warp / 0.45;
-    neonStroke(ctx, (c) => c.arc(foe.pos.x, foe.pos.y, foe.radius * (3 - k * 2), 0, Math.PI * 2), INK.foe, 2.4, k);
+    neonStroke(ctx, (c) => c.arc(foe.pos.x, foe.pos.y, foe.radius * (3 - k * 2), 0, Math.PI * 2), kindColour(foe.kind), 2.4, k);
     return;
   }
   const hot = foe.flash > 0.02;
-  const edge = foe.kind === 'coil' ? INK.boss : foe.kind === 'bulwark' ? INK.armour : INK.foe;
+  const edge = kindColour(foe.kind);
   const skin = hot ? '#ffffff' : edge;
 
   ctx.save();
@@ -255,8 +255,11 @@ export function drawEnemy(ctx, game, foe) {
         c.moveTo(Math.cos(a) * inner, Math.sin(a) * inner);
         c.lineTo(Math.cos(a) * outer, Math.sin(a) * outer);
       }
-    }, hot ? '#ffffff' : INK.bolt, 3.6, 0.9);
+    }, hot || foe.windup > 0.1 ? '#ffffff' : INK.bolt, 3.6 + (foe.windup ?? 0) * 3, 0.9);
     ctx.restore();
+    if (foe.windup > 0.05) {
+      neonStroke(ctx, (c) => c.arc(0, 0, foe.radius * (2.1 + foe.windup * 1.6), 0, Math.PI * 2), INK.bolt, 2 + foe.windup * 3, foe.windup * 0.8);
+    }
     ctx.save();
     ctx.rotate(foe.spin);
     neonStroke(ctx, (c) => {

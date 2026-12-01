@@ -15,6 +15,8 @@ export const INK = {
   tether: '#7cf6ff',
   foe: '#ffb02e',
   foeDeep: '#ff6a1f',
+  dart: '#ff5f33',
+  watcher: '#ffe14a',
   armour: '#9affc4',
   boss: '#ff3b6b',
   bolt: '#ff7a5c',
@@ -24,6 +26,15 @@ export const INK = {
   warn: '#ff5f8d',
   chain: '#ffe25a',
 };
+
+/** The threat palette: one colour per enemy kind, so a hue names what is about to hurt you. */
+export function kindColour(kind) {
+  if (kind === 'coil') return INK.boss;
+  if (kind === 'bulwark') return INK.armour;
+  if (kind === 'shard') return INK.dart;
+  if (kind === 'spinner') return INK.watcher;
+  return INK.foe;
+}
 
 /** The arena's backdrop wash, built once per canvas size. */
 export function voidGradient(ctx, w, h) {

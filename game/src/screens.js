@@ -62,6 +62,9 @@ export function drawTitle(ctx, game) {
     x += w + gap;
   });
 
+  drawText(ctx, 'PAST THE RED MARK THE ANCHOR CRUSHES ARMOUR, THE LINE ITSELF CUTS, AND EVERY KILL PAYS 1.6X', {
+    x: VIEW.w / 2, y: 514, size: 12, color: INK.hudDim, align: 'center', tracking: 1.8, weight: 1.8,
+  });
   const blink = 0.78 + 0.22 * Math.sin(game.time * 5.2);
   drawText(ctx, 'PRESS ENTER OR CLICK TO START', {
     x: VIEW.w / 2, y: 552, size: 26, color: INK.chain, align: 'center', tracking: 1.5, weight: 3.4, alpha: blink,
@@ -76,6 +79,18 @@ function band(ctx, y, h, alpha) {
   g.addColorStop(1, 'rgba(6,3,26,0)');
   ctx.fillStyle = g;
   ctx.fillRect(ARENA.x, y, ARENA.w, h);
+}
+
+/** The pause card: the run is held, nothing is lost. */
+export function drawPaused(ctx, game) {
+  scrim(ctx, 0.66);
+  drawText(ctx, 'PAUSED', {
+    x: VIEW.w / 2, y: 268, size: 64, color: INK.skiffHot, align: 'center', weight: 7, tracking: 2, halo: 4,
+  });
+  drawText(ctx, 'PRESS P TO RESUME . M FOR SOUND', {
+    x: VIEW.w / 2, y: 364, size: 18, color: INK.hud, align: 'center', weight: 2.4, tracking: 2,
+    alpha: 0.7 + 0.3 * Math.sin(game.time * 4),
+  });
 }
 
 /** The wave banner that rises at the start of every wave. */

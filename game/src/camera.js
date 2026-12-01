@@ -1,8 +1,6 @@
 // Screen shake and the hit-stop that goes with it. The offset comes from the run's own seeded
 // stream, so a shaken frame is still the same frame on every machine.
 
-import { VIEW } from './config.js';
-
 /** Decays the shake, and the freeze frames a heavy hit buys. */
 export function updateCamera(game, dt) {
   if (game.shake.t > 0) {
@@ -27,14 +25,4 @@ export function applyShake(ctx, game) {
     ctx.translate(Math.cos(a) * game.shake.mag, Math.sin(a) * game.shake.mag);
   }
   return ctx;
-}
-
-/** A slight zoom toward the action when the anchor is screaming, for the end-screen push-in. */
-export function applyPunch(ctx, game, amount) {
-  if (amount <= 0.001) return;
-  const cx = VIEW.w / 2;
-  const cy = VIEW.h / 2;
-  ctx.translate(cx, cy);
-  ctx.scale(1 + amount, 1 + amount);
-  ctx.translate(-cx, -cy);
 }

@@ -99,8 +99,3 @@ export function anchorDamage(speed) {
   const tier = anchorTier(speed);
   return tier === 'graze' ? 0 : tier === 'strike' ? 1 : 3;
 }
-
-/** The live tether line, for drawing it and for cutting enemies that cross it. */
-export function tetherLine(game) {
-  return { a: game.skiff.pos, b: game.anchor.pos };
-}

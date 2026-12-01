@@ -46,7 +46,12 @@ if (shot) {
     step: (dt) => {
       const player = readIntent(input);
       if (input.edges.has('KeyM')) toggleMute(unlockAudio(audio));
+      if (input.edges.has('KeyP') && game.phase === 'play') game.paused = !game.paused;
       if (player.confirm && (game.phase === 'title' || (game.phase === 'over' && game.overTime > 0.5))) begin();
+      if (game.paused) {
+        endFrame(input);
+        return;
+      }
 
       const intent = game.attract ? pilot(game, dt) : player;
       for (const event of stepGame(game, intent, dt)) playEvent(audio, event);

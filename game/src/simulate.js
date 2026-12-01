@@ -6,6 +6,7 @@ import { resolveCombat } from './combat.js';
 import { spawnEnemy, updateBolts, updateEnemies } from './enemies.js';
 import { updateEffects } from './particles.js';
 import { decayChain } from './score.js';
+import { grantExtras } from './state.js';
 import { updateSkiff } from './skiff.js';
 import { updateTether } from './tether.js';
 import { dueSpawns } from './waves.js';
@@ -37,6 +38,7 @@ export function stepGame(game, intent, dt) {
   updateEnemies(game, scaled);
   updateBolts(game, scaled);
   resolveCombat(game, scaled);
+  grantExtras(game);
   updateEffects(game, scaled);
   return game.events;
 }

@@ -7,7 +7,7 @@ import { drawArena, drawScreenGrade } from './arena.js';
 import { drawEffects, drawFlash, drawPopups } from './particles.js';
 import { drawBolts, drawEnemy, drawSkiff, drawTether } from './sprites.js';
 import { drawHud } from './hud.js';
-import { drawGameOver, drawTitle, drawWaveBanner } from './screens.js';
+import { drawGameOver, drawPaused, drawTitle, drawWaveBanner } from './screens.js';
 
 /** Draws the whole game into `ctx` for the state it is in right now. */
 export function renderFrame(ctx, game) {
@@ -30,5 +30,6 @@ export function renderFrame(ctx, game) {
 
   if (game.phase === 'title') drawTitle(ctx, game);
   else if (game.phase === 'over') drawGameOver(ctx, game);
+  else if (game.paused) drawPaused(ctx, game);
   else drawWaveBanner(ctx, game);
 }

@@ -4,7 +4,7 @@
 
 import { TETHER } from './config.js';
 import { distance, normalize, scale, segmentHitsCircle, sub, sweptHit } from './geometry.js';
-import { INK } from './palette.js';
+import { INK, kindColour } from './palette.js';
 import { KINDS, hitRadius, needsCrush } from './enemies.js';
 import { burst, debris, popup, ring } from './particles.js';
 import { awardKill, awardParry } from './score.js';
@@ -103,7 +103,7 @@ function strikeFoe(game, foe, tier, source) {
 function killFoe(game, foe, how) {
   foe.dead = true;
   const points = awardKill(game, foe, how);
-  const colour = foe.kind === 'coil' ? INK.boss : foe.kind === 'bulwark' ? INK.armour : INK.foe;
+  const colour = kindColour(foe.kind);
   burst(game, foe.pos, { count: foe.kind === 'coil' ? 70 : 24, color: colour, speed: foe.kind === 'coil' ? 820 : 460, life: 0.6 });
   debris(game, foe.pos, colour, foe.kind === 'coil' ? 18 : 7);
   ring(game, foe.pos, { radius: foe.radius * (foe.kind === 'coil' ? 9 : 4.6), color: colour, life: foe.kind === 'coil' ? 0.8 : 0.42, width: 5 });

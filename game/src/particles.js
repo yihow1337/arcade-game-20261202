@@ -3,7 +3,7 @@
 
 import { ARENA } from './config.js';
 import { add, length, normalize, scale, vec } from './geometry.js';
-import { INK, bloom, fade, neonStroke } from './palette.js';
+import { INK, fade, neonStroke } from './palette.js';
 import { drawText } from './text.js';
 
 /** A spray of sparks from `pos`, optionally thrown along `dir`. */
@@ -135,10 +135,4 @@ export function drawFlash(ctx, game, w, h) {
   ctx.fillStyle = fade('#ff6ea8', Math.min(0.5, game.flash * 0.45));
   ctx.fillRect(0, 0, w, h);
   ctx.restore();
-}
-
-/** A hot spot wherever the anchor is: used by the renderer to sell its speed. */
-export function drawAnchorBloom(ctx, game) {
-  const a = game.anchor;
-  bloom(ctx, a.pos.x, a.pos.y, 70 + a.charge * 120, INK.anchor, 0.28 + a.charge * 0.4);
 }

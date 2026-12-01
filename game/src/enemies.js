@@ -52,6 +52,7 @@ export function spawnEnemyAt(game, kind, pos) {
     wobble: game.rng.angle(),
     timer: game.rng.range(0, 1.4),
     charge: 0,
+    windup: 0,
     warp: 0.45,
     flash: 0,
     hurt: 0,
@@ -112,8 +113,11 @@ export function updateEnemies(game, dt) {
       const radial = scale(dir, clamp((range - wanted) * 1.5, -120, 120));
       const orbit = scale(vec(-dir.y, dir.x), 110);
       foe.vel = add(scale(foe.vel, Math.max(0, 1 - 3 * dt)), scale(add(radial, orbit), 3 * dt));
+      // The crown winds up for half a second before the burst, so the ring is never a surprise.
+      foe.windup = clamp((foe.timer - 2) / 0.5, 0, 1);
       if (foe.timer > 2.5) {
         foe.timer = 0;
+        foe.windup = 0;
         const spokes = 11;
         for (let i = 0; i < spokes; i++) {
           const a = foe.spin + (i / spokes) * Math.PI * 2;

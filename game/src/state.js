@@ -24,6 +24,8 @@ export function createGame(seed) {
     chainTimer: 0,
     multiplier: 1,
     bestChain: 0,
+    paused: false,
+    nextExtra: RUN.extraLifeAt,
     hitStop: 0,
     flash: 0,
     shake: { mag: 0, t: 0 },
@@ -76,6 +78,7 @@ function newAnchor() {
 export function startRun(game) {
   game.attract = false;
   game.phase = 'play';
+  game.paused = false;
   game.score = 0;
   game.lives = RUN.lives;
   game.kills = 0;
@@ -84,6 +87,7 @@ export function startRun(game) {
   game.multiplier = 1;
   game.bestChain = 0;
   game.overTime = 0;
+  game.nextExtra = RUN.extraLifeAt;
   game.enemies.length = 0;
   game.bolts.length = 0;
   game.popups.length = 0;
@@ -91,6 +95,22 @@ export function startRun(game) {
   game.skiff = newSkiff();
   game.anchor = newAnchor();
   beginWave(game, 1);
+}
+
+/** Pays an extra skiff every `RUN.extraLifeAt` points — the reason to keep the chain alive. */
+export function grantExtras(game) {
+  if (game.score < game.nextExtra) return;
+  game.nextExtra += RUN.extraLifeAt;
+  game.lives = Math.min(RUN.maxLivesShown, game.lives + 1);
+  game.events.push({ type: 'extra' });
+  game.popups.push({
+    pos: vec(game.skiff.pos.x, game.skiff.pos.y - 62),
+    text: 'EXTRA SKIFF',
+    t: 2,
+    life: 2,
+    size: 24,
+    tone: 'clear',
+  });
 }
 
 /** Queues wave `n` and raises its banner. */

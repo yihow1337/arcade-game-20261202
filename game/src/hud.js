@@ -81,7 +81,10 @@ function drawWave(ctx, game) {
   drawText(ctx, 'WAVE', { x: right, y: 11, size: 13, color: INK.hudDim, align: 'right', tracking: 2.2, weight: 2 });
   const label = String(game.wave).padStart(2, '0');
   drawText(ctx, label, { x: right, y: 28, size: 36, color: INK.chain, align: 'right', weight: 4.6 });
-  drawText(ctx, game.waveName, { x: right, y: 72, size: 12, color: INK.foe, align: 'right', tracking: 1.6, weight: 1.8 });
+  const left = game.enemies.length + game.spawner.queue.length;
+  drawText(ctx, `${game.waveName} . ${String(left).padStart(2, '0')} LEFT`, {
+    x: right, y: 72, size: 12, color: INK.foe, align: 'right', tracking: 1.6, weight: 1.8,
+  });
 }
 
 const FOOT = VIEW.h - 58;
@@ -98,6 +101,14 @@ function drawBottomBar(ctx, game) {
   }, INK.skiff, 1.6, 0.6);
 
   drawText(ctx, 'CREDIT 01', { x: 30, y: FOOT + 9, size: 15, color: INK.chain, tracking: 1.8, weight: 2.2 });
+  drawText(ctx, 'P PAUSE . M SOUND', {
+    x: 30 + measureText('CREDIT 01', 15, 1.8) + 26,
+    y: FOOT + 12,
+    size: 11,
+    color: INK.hudDim,
+    tracking: 1.8,
+    weight: 1.6,
+  });
 
   // Blink readiness, under the credit.
   const ready = dashReady(game);

@@ -16,7 +16,6 @@ export function normalize(a) {
 }
 
 export const clamp = (v, lo, hi) => (v < lo ? lo : v > hi ? hi : v);
-export const lerp = (a, b, t) => a + (b - a) * t;
 export const approach = (value, target, rate, dt) => {
   const step = rate * dt;
   return Math.abs(target - value) <= step ? target : value + Math.sign(target - value) * step;

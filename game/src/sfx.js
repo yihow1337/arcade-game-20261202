@@ -38,6 +38,9 @@ export function playEvent(audio, event) {
       thump(audio, { freq: 60, dur: 0.5, gain: 0.45 });
       blip(audio, { from: 420, to: 60, dur: 0.5, type: 'sawtooth', gain: 0.22 });
       break;
+    case 'extra':
+      for (let i = 0; i < 6; i++) blip(audio, { from: 523 * (1 + i * 0.25), to: 784 * (1 + i * 0.25), dur: 0.1, type: 'square', gain: 0.11, delay: i * 0.07 });
+      break;
     case 'wave':
       for (let i = 0; i < 3; i++) blip(audio, { from: 440 * (1 + i * 0.5), to: 660 * (1 + i * 0.5), dur: 0.14, type: 'square', gain: 0.13, delay: i * 0.1 });
       break;
