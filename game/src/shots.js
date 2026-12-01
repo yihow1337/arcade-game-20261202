@@ -4,7 +4,7 @@
 // time, on every machine: every still of this game is a render of this code path.
 
 import { ARENA, STEP, TETHER } from './config.js';
-import { createPilot } from './bot.js';
+import { createPilot } from './autopilot.js';
 import { spawnEnemyAt } from './enemies.js';
 import { stepGame } from './simulate.js';
 import { beginWave, createGame, loseLife, startRun } from './state.js';
@@ -100,11 +100,11 @@ function dressStage(game) {
   game.skiff.pos = { x: cx, y: cy };
   game.skiff.vel = { x: 0, y: 0 };
   game.skiff.grace = 0;
-  const ring = ['drifter', 'shard', 'drifter', 'spinner', 'drifter', 'shard', 'drifter', 'bulwark'];
+  const ring = ['drifter', 'shard', 'drifter', 'spinner', 'drifter', 'shard', 'bulwark', 'drifter', 'spinner', 'drifter'];
   ring.forEach((kind, i) => {
-    const a = (i / ring.length) * Math.PI * 2 + 0.4;
-    const radius = 250 + (i % 3) * 46;
-    spawnEnemyAt(game, kind, { x: cx + Math.cos(a) * radius, y: cy + Math.sin(a) * radius * 0.62 });
+    const a = (i / ring.length) * Math.PI * 2 + 0.25;
+    const radius = 240 + (i % 3) * 58;
+    spawnEnemyAt(game, kind, { x: cx + Math.cos(a) * radius * 1.22, y: cy + Math.sin(a) * radius * 0.58 });
   });
 }
 

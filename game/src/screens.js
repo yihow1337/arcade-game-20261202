@@ -42,8 +42,8 @@ export function drawTitle(ctx, game) {
   drawText(ctx, 'SWING THE ANCHOR . CLEAR THE WAVE', {
     x: VIEW.w / 2, y: 212, size: 18, color: INK.skiffHot, align: 'center', tracking: 1.8, weight: 2.4,
   });
-  drawText(ctx, 'THE FASTER IT FLIES THE HARDER IT HITS AND THE MORE IT PAYS', {
-    x: VIEW.w / 2, y: 242, size: 13, color: INK.hud, align: 'center', tracking: 2, weight: 1.8,
+  drawText(ctx, 'THE FASTER IT FLIES, THE MORE IT PAYS', {
+    x: VIEW.w / 2, y: 244, size: 15, color: INK.hud, align: 'center', tracking: 2.4, weight: 2,
   });
 
   // The controls, as one row of chips low on the screen, out of the action's way.
@@ -62,8 +62,8 @@ export function drawTitle(ctx, game) {
     x += w + gap;
   });
 
-  drawText(ctx, 'PAST THE RED MARK THE ANCHOR CRUSHES ARMOUR, THE LINE ITSELF CUTS, AND EVERY KILL PAYS 1.6X', {
-    x: VIEW.w / 2, y: 514, size: 12, color: INK.hudDim, align: 'center', tracking: 1.8, weight: 1.8,
+  drawText(ctx, 'PAST THE RED MARK THE LINE GOES LIVE AND CRUSHES ARMOUR', {
+    x: VIEW.w / 2, y: 510, size: 15, color: INK.warn, align: 'center', tracking: 2, weight: 2,
   });
   const blink = 0.78 + 0.22 * Math.sin(game.time * 5.2);
   drawText(ctx, 'PRESS ENTER OR CLICK TO START', {

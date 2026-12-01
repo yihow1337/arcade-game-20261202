@@ -2,7 +2,7 @@
 // asked for a screenshot scene, stage that scene deterministically and draw one frame.
 
 import { VIEW } from './config.js';
-import { createPilot } from './bot.js';
+import { createPilot } from './autopilot.js';
 import { createAudio, toggleMute, unlockAudio } from './audio.js';
 import { createInput, endFrame, readIntent } from './input.js';
 import { runLoop } from './loop.js';
@@ -10,6 +10,7 @@ import { renderFrame } from './render.js';
 import { createGame, startRun } from './state.js';
 import { playEvent, pulseMusic } from './sfx.js';
 import { parseShot, stageShot } from './shots.js';
+import { readHighScore, writeHighScore } from './storage.js';
 import { seedFromQuery } from './rng.js';
 import { stepGame } from './simulate.js';
 
@@ -31,6 +32,8 @@ if (shot) {
   const input = createInput(canvas);
   const audio = createAudio();
   const pilot = createPilot();
+  // Only a played run touches storage: a screenshot scene stays a pure function of its seed.
+  game.best = readHighScore();
   const music = { next: 0, step: 0, dt: 0 };
   let lastWave = game.wave;
   let lastPhase = game.phase;
@@ -61,7 +64,10 @@ if (shot) {
         if (!game.attract) playEvent(audio, { type: 'wave' });
       }
       if (game.phase !== lastPhase) {
-        if (game.phase === 'over') playEvent(audio, { type: 'over' });
+        if (game.phase === 'over') {
+          playEvent(audio, { type: 'over' });
+          game.best = writeHighScore(game.score);
+        }
         lastPhase = game.phase;
       }
       music.dt = dt;
