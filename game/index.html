@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>VOLTWHIP — neon anchor arena</title>
+<meta name="description" content="VOLTWHIP: an original neon arcade arena where your only weapon is a plasma anchor on a tether. Keyboard and mouse, canvas 2D, no libraries.">
+<style>
+  :root { color-scheme: dark; }
+  html, body {
+    margin: 0;
+    height: 100%;
+    background: #04020c;
+    overflow: hidden;
+    font-family: system-ui, sans-serif;
+  }
+  body {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  #stage {
+    width: min(100vw, 177.78vh);
+    height: min(56.25vw, 100vh);
+    display: block;
+    cursor: crosshair;
+    background: #04020c;
+    box-shadow: 0 0 120px rgba(120, 60, 255, 0.35), 0 0 0 1px rgba(124, 246, 255, 0.18);
+    touch-action: none;
+  }
+  #fallback {
+    position: fixed;
+    inset: 0;
+    display: grid;
+    place-content: center;
+    color: #7cf6ff;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    font-size: 13px;
+  }
+</style>
+</head>
+<body>
+<canvas id="stage" width="1280" height="720" aria-label="VOLTWHIP arcade game"></canvas>
+<noscript><p id="fallback">VOLTWHIP needs JavaScript to run.</p></noscript>
+<script type="module" src="./src/boot.js"></script>
+</body>
+</html>

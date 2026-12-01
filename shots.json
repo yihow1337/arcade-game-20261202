@@ -1,0 +1,6 @@
+[
+  { "name": "1-cover-voltwhip.jpg", "query": "?shot=cover&seed=7" },
+  { "name": "2-wave-assault.jpg", "query": "?shot=mid&seed=7" },
+  { "name": "3-coil-boss.jpg", "query": "?shot=late&seed=7" },
+  { "name": "4-game-over.jpg", "query": "?shot=end&seed=7" }
+]

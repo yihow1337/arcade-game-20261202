@@ -1,0 +1,67 @@
+// Start-up: wire the canvas, the input and the synth, then run the loop — or, when the page is
+// asked for a screenshot scene, stage that scene deterministically and draw one frame.
+
+import { VIEW } from './config.js';
+import { createPilot } from './bot.js';
+import { createAudio, toggleMute, unlockAudio } from './audio.js';
+import { createInput, endFrame, readIntent } from './input.js';
+import { runLoop } from './loop.js';
+import { renderFrame } from './render.js';
+import { createGame, startRun } from './state.js';
+import { playEvent, pulseMusic } from './sfx.js';
+import { parseShot, stageShot } from './shots.js';
+import { seedFromQuery } from './rng.js';
+import { stepGame } from './simulate.js';
+
+const canvas = document.getElementById('stage');
+canvas.width = VIEW.w;
+canvas.height = VIEW.h;
+const ctx = canvas.getContext('2d');
+
+const shot = parseShot(location.search);
+const game = createGame(shot ? shot.seed : seedFromQuery(location.search, (Date.now() % 100000) | 0));
+
+if (shot) {
+  stageShot(game, shot.scene);
+  renderFrame(ctx, game);
+  document.title = `VOLTWHIP — ${shot.scene}`;
+  document.body.dataset.shot = 'ready';
+} else {
+  const input = createInput(canvas);
+  const audio = createAudio();
+  const pilot = createPilot();
+  const music = { next: 0, step: 0, dt: 0 };
+  let lastWave = game.wave;
+  let lastPhase = game.phase;
+
+  const begin = () => {
+    unlockAudio(audio);
+    startRun(game);
+    playEvent(audio, { type: 'start' });
+    lastWave = game.wave;
+  };
+
+  runLoop({
+    step: (dt) => {
+      const player = readIntent(input);
+      if (input.edges.has('KeyM')) toggleMute(unlockAudio(audio));
+      if (player.confirm && (game.phase === 'title' || (game.phase === 'over' && game.overTime > 0.5))) begin();
+
+      const intent = game.attract ? pilot(game, dt) : player;
+      for (const event of stepGame(game, intent, dt)) playEvent(audio, event);
+
+      if (game.wave !== lastWave) {
+        lastWave = game.wave;
+        if (!game.attract) playEvent(audio, { type: 'wave' });
+      }
+      if (game.phase !== lastPhase) {
+        if (game.phase === 'over') playEvent(audio, { type: 'over' });
+        lastPhase = game.phase;
+      }
+      music.dt = dt;
+      if (!game.attract) pulseMusic(audio, game, music);
+      endFrame(input);
+    },
+    draw: () => renderFrame(ctx, game),
+  });
+}
