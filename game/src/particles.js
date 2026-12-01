@@ -4,7 +4,7 @@
 import { ARENA } from './config.js';
 import { add, length, normalize, scale, vec } from './geometry.js';
 import { INK, fade, neonStroke } from './palette.js';
-import { drawText } from './text.js';
+import { drawText, measureText } from './text.js';
 
 /** A spray of sparks from `pos`, optionally thrown along `dir`. */
 export function burst(game, pos, options = {}) {
@@ -115,6 +115,10 @@ export function drawPopups(ctx, game) {
     const k = p.t / p.life;
     const color = p.tone === 'clear' ? INK.chain : p.tone === 'crush' ? INK.anchorHot : INK.skiffHot;
     const rise = (1 - k) * 8;
+    // A dark chip behind the number, so a payout never drowns in the blast it came from.
+    const w = measureText(p.text, p.size) + 18;
+    ctx.fillStyle = fade('#06031a', Math.min(0.55, k * 0.7));
+    ctx.fillRect(p.pos.x - w / 2, p.pos.y - rise - 6, w, p.size + 12);
     drawText(ctx, p.text, {
       x: p.pos.x,
       y: p.pos.y - rise,
