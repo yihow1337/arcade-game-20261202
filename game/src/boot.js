@@ -24,7 +24,8 @@ const game = createGame(shot ? shot.seed : seedFromQuery(location.search, (Date.
 if (shot) {
   stageShot(game, shot.scene);
   renderFrame(ctx, game);
-  document.title = `VOLTWHIP — ${shot.scene}`;
+  // The title carries the board the scene landed on, so the capture can be checked without eyes.
+  document.title = `VOLTWHIP ${shot.scene} seed ${shot.seed} wave ${game.wave} score ${game.score} kills ${game.kills} chain ${game.chain} foes ${game.enemies.length}`;
   document.body.dataset.shot = 'ready';
 } else {
   const input = createInput(canvas);

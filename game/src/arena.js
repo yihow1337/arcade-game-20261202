@@ -42,6 +42,7 @@ export function drawArena(ctx, game) {
     ctx.stroke();
   }
 
+  drawFloorRings(ctx, game);
   drawDust(ctx, game);
 
   // The skiff lights the floor it flies over.
@@ -54,6 +55,30 @@ export function drawArena(ctx, game) {
 
   neonStroke(ctx, (c) => c.rect(ARENA.x, ARENA.y, ARENA.w, ARENA.h), INK.gridLit, 2, 0.75);
   drawCorners(ctx);
+}
+
+/** The painted floor of the cabinet: concentric rings and spokes under everything. */
+function drawFloorRings(ctx, game) {
+  const cx = ARENA.x + ARENA.w / 2;
+  const cy = ARENA.y + ARENA.h / 2;
+  const beat = 0.5 + 0.12 * Math.sin(game.time * 1.3) + game.anchor.charge * 0.3;
+  for (let i = 0; i < 3; i++) {
+    const radius = 120 + i * 108;
+    ctx.strokeStyle = fade(INK.gridLit, beat * (0.6 - i * 0.14));
+    ctx.lineWidth = i === 0 ? 2.4 : 1.4;
+    ctx.beginPath();
+    ctx.arc(cx, cy, radius, 0, Math.PI * 2);
+    ctx.stroke();
+  }
+  ctx.strokeStyle = fade(INK.gridLit, beat * 0.34);
+  ctx.lineWidth = 1.2;
+  for (let i = 0; i < 8; i++) {
+    const a = (i / 8) * Math.PI * 2 + game.time * 0.06;
+    ctx.beginPath();
+    ctx.moveTo(cx + Math.cos(a) * 124, cy + Math.sin(a) * 124);
+    ctx.lineTo(cx + Math.cos(a) * 332, cy + Math.sin(a) * 332);
+    ctx.stroke();
+  }
 }
 
 /** Slow motes drifting across the floor: depth, from a closed form so it costs no state. */

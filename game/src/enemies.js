@@ -7,7 +7,7 @@ import { add, clamp, distance, length, normalize, scale, sub, vec } from './geom
 import { ring } from './particles.js';
 
 export const KINDS = {
-  drifter: { radius: 19, hp: 1, worth: 100, armour: false, speed: 158, name: 'DRIFTER' },
+  drifter: { radius: 19, hp: 1, worth: 100, armour: false, speed: 196, name: 'DRIFTER' },
   shard: { radius: 17, hp: 1, worth: 165, armour: false, speed: 540, name: 'SHARD' },
   spinner: { radius: 22, hp: 2, worth: 245, armour: false, speed: 230, name: 'WATCHER' },
   bulwark: { radius: 31, hp: 3, worth: 430, armour: true, speed: 96, name: 'BULWARK' },
@@ -30,10 +30,15 @@ export function entryPoint(lane) {
 
 /** Puts one enemy on the board, warping in where `lane` says. */
 export function spawnEnemy(game, kind, lane) {
+  const where = kind === 'coil' ? vec(ARENA.x + ARENA.w / 2, ARENA.y + 150) : entryPoint(lane);
+  return spawnEnemyAt(game, kind, where);
+}
+
+/** The same spawn, at a point of the caller's choosing. */
+export function spawnEnemyAt(game, kind, pos) {
   const spec = KINDS[kind];
   const tier = Math.floor((game.wave - 1) / 5);
   const hp = kind === 'coil' ? spec.hp + tier * 8 : spec.hp;
-  const pos = kind === 'coil' ? vec(ARENA.x + ARENA.w / 2, ARENA.y + 150) : entryPoint(lane);
   const enemy = {
     kind,
     pos,
@@ -74,8 +79,8 @@ export function updateEnemies(game, dt) {
     const dir = scale(toPlayer, 1 / range);
 
     if (foe.kind === 'drifter') {
-      const sway = vec(Math.cos(foe.wobble) * 0.42, Math.sin(foe.wobble * 1.3) * 0.42);
-      foe.vel = add(foe.vel, scale(add(dir, sway), 210 * dt));
+      const sway = vec(Math.cos(foe.wobble) * 0.38, Math.sin(foe.wobble * 1.3) * 0.38);
+      foe.vel = add(foe.vel, scale(add(dir, sway), 290 * dt));
       capSpeed(foe, KINDS.drifter.speed);
     } else if (foe.kind === 'shard') {
       if (foe.timer > 1.25) {

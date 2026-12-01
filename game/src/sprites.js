@@ -58,7 +58,43 @@ export function drawSkiff(ctx, game) {
   if (game.skiff.grace > 0) {
     const pulse = 0.45 + 0.4 * Math.sin(game.time * 26);
     neonStroke(ctx, (c) => c.arc(x, y, r + 10, 0, Math.PI * 2), INK.skiffHot, 2, pulse * 0.8);
+  } else {
+    drawDangerRing(ctx, game, x, y, r);
   }
+}
+
+/**
+ * A warning ring that closes as something gets within touching distance, with a tick pointing at
+ * the nearest threat: every death should be one the player saw coming.
+ */
+function drawDangerRing(ctx, game, x, y, r) {
+  let closest = null;
+  let gap = Infinity;
+  for (const foe of game.enemies) {
+    if (foe.warp > 0) continue;
+    const d = Math.hypot(foe.pos.x - x, foe.pos.y - y) - foe.radius;
+    if (d < gap) {
+      gap = d;
+      closest = foe;
+    }
+  }
+  for (const bolt of game.bolts) {
+    const d = Math.hypot(bolt.pos.x - x, bolt.pos.y - y) - bolt.radius;
+    if (d < gap) {
+      gap = d;
+      closest = bolt;
+    }
+  }
+  if (!closest || gap > 82) return;
+  const risk = 1 - Math.max(0, gap) / 82;
+  const ring = r + 15 - risk * 7;
+  const a = Math.atan2(closest.pos.y - y, closest.pos.x - x);
+  const arc = 0.5 + risk * 0.5;
+  neonStroke(ctx, (c) => c.arc(x, y, ring, a - arc, a + arc), INK.warn, 2 + risk * 2.4, 0.3 + risk * 0.7);
+  neonStroke(ctx, (c) => {
+    c.moveTo(x + Math.cos(a) * (ring + 4), y + Math.sin(a) * (ring + 4));
+    c.lineTo(x + Math.cos(a) * (ring + 13), y + Math.sin(a) * (ring + 13));
+  }, INK.warn, 3, 0.4 + risk * 0.6);
 }
 
 /** The tether, and the anchor head on the end of it. */

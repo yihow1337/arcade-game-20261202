@@ -52,7 +52,13 @@ export function ring(game, pos, options = {}) {
 export function popup(game, pos, text, options = {}) {
   const { size = 18, tone = 'score', life = 1.1 } = options;
   const x = Math.min(Math.max(pos.x, ARENA.x + 86), ARENA.x + ARENA.w - 86);
-  const y = Math.max(pos.y, ARENA.y + 34);
+  let y = Math.max(pos.y, ARENA.y + 34);
+  // Two payouts on the same spot would read as one smear: stack them instead.
+  for (let guard = 0; guard < 6; guard++) {
+    const clash = game.popups.find((p) => Math.abs(p.pos.x - x) < 210 && Math.abs(p.pos.y - y) < 30);
+    if (!clash) break;
+    y = clash.pos.y - 34;
+  }
   game.popups.push({ pos: vec(x, y), text, size, tone, t: life, life });
 }
 
